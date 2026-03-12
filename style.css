@@ -1,0 +1,206 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  background: radial-gradient(
+    circle at top left,
+    #ffe6f2 0%,
+    #ffd1e8 30%,
+    #ffb3d9 60%,
+    #ff99cc 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #5c1237;
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  max-width: 480px;
+  width: 90%;
+  padding: 32px 20px 40px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(180, 40, 90, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.heart {
+  position: relative;
+  width: 140px;
+  height: 125px;
+  background: #ff3366;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  margin-bottom: 10px;
+  box-shadow: 0 10px 25px rgba(255, 51, 102, 0.6);
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: #ff3366;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -70px;
+  left: 0;
+}
+
+.heart::after {
+  left: 70px;
+  top: 0;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: rotate(-45deg) scale(1);
+  }
+  30% {
+    transform: rotate(-45deg) scale(1.12);
+  }
+  60% {
+    transform: rotate(-45deg) scale(0.98);
+  }
+}
+
+.question {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #7a1847;
+}
+
+.buttons {
+  display: inline-flex;
+  gap: 14px;
+  margin-top: 8px;
+  position: relative;
+  min-height: 48px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #ff4b7d;
+  color: white;
+  box-shadow: 0 6px 16px rgba(200, 30, 80, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(200, 30, 80, 0.6);
+  background: #ff2f69;
+}
+
+button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 10px rgba(200, 30, 80, 0.4);
+}
+
+#yes-btn {
+  background: linear-gradient(135deg, #ff6fa3, #ff2f69);
+}
+
+#no-btn {
+  background: linear-gradient(135deg, #f7abb9, #f26a7a);
+  position: relative;
+}
+
+.no-escape-mode #no-btn {
+  position: absolute;
+}
+
+.success-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #8a1c4f;
+  margin-top: 10px;
+}
+
+.sub-message {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #b02c67;
+}
+
+.floating-heart {
+  position: fixed;
+  font-size: 18px;
+  pointer-events: none;
+  animation: floatUp 2.5s ease-out forwards;
+  z-index: 20;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-60px) scale(1.1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-120px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .heart {
+    width: 110px;
+    height: 100px;
+  }
+
+  .heart::before,
+  .heart::after {
+    width: 110px;
+    height: 110px;
+  }
+
+  .heart::before {
+    top: -55px;
+  }
+
+  .heart::after {
+    left: 55px;
+  }
+
+  .question {
+    font-size: 1.3rem;
+  }
+
+  button {
+    padding: 9px 20px;
+    font-size: 0.95rem;
+  }
+}
